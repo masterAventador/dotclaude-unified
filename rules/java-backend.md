@@ -12,7 +12,7 @@ paths:
 
 **默认技术栈**：Java 21 + Spring Boot 3.x + Maven + MySQL + Redis
 
-以上是新建 Java 后端项目的**默认选型**，不是硬性约束。项目可以偏离，条件是**在项目 spec 或项目 CLAUDE.md 中写明偏离项与理由**——偏离不需要事先请示，但必须留下书面依据，否则视为临时发挥。
+以上是新建 Java 后端项目的**默认选型**，不是硬性约束。项目可以偏离，条件是**在项目 spec 或项目 AGENTS.md 中写明偏离项与理由**——偏离不需要事先请示，但必须留下书面依据，否则视为临时发挥。
 
 典型的正当偏离理由：所选框架对运行时版本有硬性要求（如 Spring Authorization Server 自 7.0 起并入 Spring Security 7，只能配 Spring Boot 4.x）；开发机既有 JDK 版本已满足需求且升级会波及机器上其他项目；服务不需要缓存或消息中间件因而不引入 Redis。
 
@@ -389,7 +389,7 @@ public class WelcomeMailListener {
 
 ### 7.6 TDD 铁律
 
-遵守全局 CLAUDE.md 的 **TDD 铁律**。有业务逻辑的代码必须先写失败测试 → 写最小实现 → 测试通过。
+遵守全局 AGENTS.md 的 **TDD 铁律**。有业务逻辑的代码必须先写失败测试 → 写最小实现 → 测试通过。
 
 ---
 
@@ -527,7 +527,7 @@ class UserRegisterServiceTest {
 
 ## 10. Java 的 static 与实例设计
 
-遵循全局 CLAUDE.md「static 与实例设计」。
+遵循全局 AGENTS.md「static 与实例设计」。
 
 - 纯计算且不承担实例职责的方法可使用 `static`；纯工具类采用 `final class` 与私有构造，避免普通实例化和继承。
 - Spring 管理的 Bean 使用实例方法与依赖注入；不因某个方法未显式访问 `this` 就改成 static，以免破坏代理、事务、接口契约或可替换性。

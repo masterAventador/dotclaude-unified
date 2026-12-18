@@ -5,7 +5,7 @@ paths:
 
 # Flutter 基础层（`foundation_packages/`）架构规则
 
-本文件规定 Flutter 项目**基础层**的包构成和每个包的内部规则。整体目录树和技术规范见 `~/.claude/rules/flutter.md`。
+本文件规定 Flutter 项目**基础层**的包构成和每个包的内部规则。整体目录树和技术规范见 `~/.codex/rules/flutter.md`。
 
 ---
 
@@ -67,7 +67,7 @@ lib/src/
 - 业务层**不用封装**自己的响应基类，直接用 `BaseResp<T>`，`T` 是业务层声明好的应答数据模型
 - 业务层拿到 `BaseResp` 后先判断 `success`，true 就直接取 `resp.data`（泛型里已指定好类型）
 - 请求参数一律走 `parameters` 方法返回，禁止用 `toJson`
-- HTTP 调用复用统一 `HttpClient` 封装；纯转发入口可按项目惯例提供静态门面，持有配置、拦截器或会话状态的客户端按实例生命周期管理（见 CLAUDE.md「static 与实例设计」）。
+- HTTP 调用复用统一 `HttpClient` 封装；纯转发入口可按项目惯例提供静态门面，持有配置、拦截器或会话状态的客户端按实例生命周期管理（见 AGENTS.md「static 与实例设计」）。
 
 **WebSocket 使用约束**：
 - `WebSocketClient` 暴露原始字符串流 [messages]（`Stream<String>`），**不解析任何业务协议**
@@ -95,7 +95,7 @@ lib/<proj>_routes.dart    # 单文件，全是静态字符串常量
 - **判定标准**：只有需要被其他业务模块跳转的页面才在这里声明路由名 + 注册到对应模块的 `_routes.dart` 中。模块内部跳转的页面**不声明**，保持路由表最少化
 - 业务模块间跳转通过 `Get.toNamed(<Proj>Routes.xxx)`，路由名从本文件取
 - 业务模块内部跳转**不需要**注册到本文件，直接 `Get.to(() => XxxPage())`
-- 完整规则见 `~/.claude/rules/flutter-business-layer.md` 第 9 节
+- 完整规则见 `~/.codex/rules/flutter-business-layer.md` 第 9 节
 
 ---
 
@@ -165,7 +165,7 @@ lib/src/
    ```
    - **只 export page 类**，controller 是内部实现细节，**不 export**
 3. 业务模块通过 `Get.to(() => NameSearchPage(...))` **直接传参**调用（类型安全，比 `Get.toNamed + arguments` 好）
-4. bizkit 页面的 `Get.put` **强制带 `tag: UniqueKey().toString()`**，避免不同业务并发打开时 controller 实例互相替换。代码模板见 `~/.claude/rules/flutter.md` 第 5 节场景 ③
+4. bizkit 页面的 `Get.put` **强制带 `tag: UniqueKey().toString()`**，避免不同业务并发打开时 controller 实例互相替换。代码模板见 `~/.codex/rules/flutter.md` 第 5 节场景 ③
 
 ---
 

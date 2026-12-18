@@ -5,7 +5,7 @@ paths:
 
 # Flutter 业务层（`business_packages/`）架构规则
 
-本文件规定 Flutter 项目**业务层**内每个业务模块的内部结构和约束。整体目录树和技术规范见 `~/.claude/rules/flutter.md`。
+本文件规定 Flutter 项目**业务层**内每个业务模块的内部结构和约束。整体目录树和技术规范见 `~/.codex/rules/flutter.md`。
 
 ---
 
@@ -103,7 +103,7 @@ src/
 ### `api/req/` 目录
 - 每个接口一个 `*_req.dart` 文件
 - 文件内放两样东西：`XxxReq` 请求类 + `XxxData` 单接口专用响应数据类
-- 命名规范见 `~/.claude/rules/flutter.md` 第 12 节
+- 命名规范见 `~/.codex/rules/flutter.md` 第 12 节
 
 ### `api/models/`
 - 仅放**跨接口复用**的领域模型（如 `Message` 被多个接口/WebSocket 事件共用）
@@ -115,7 +115,7 @@ src/
 
 - 每个页面文件夹**必须**包含 `xxx_page.dart` + `xxx_controller.dart` 两个文件
 - 即使页面没有任何逻辑，也**必须创建 controller 空类**，不得省略
-- Controller 属性名、初始化模板见 `~/.claude/rules/flutter.md` 第 4~5 节
+- Controller 属性名、初始化模板见 `~/.codex/rules/flutter.md` 第 4~5 节
 
 ---
 

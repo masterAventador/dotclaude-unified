@@ -48,8 +48,8 @@ paths:
 
 - 日常开发、新建模块、新建项目，**严格按**此目录树组织代码
 - 包内部结构按对应分片规则组织：
-  - 业务层细则：`~/.claude/rules/flutter-business-layer.md`
-  - 基础层细则：`~/.claude/rules/flutter-foundation-layer.md`
+  - 业务层细则：`~/.codex/rules/flutter-business-layer.md`
+  - 基础层细则：`~/.codex/rules/flutter-foundation-layer.md`
 - 遇到此结构覆盖不到的新场景时，**停下来与用户讨论迭代规则本身**
 
 ---
@@ -347,7 +347,7 @@ body: SafeArea(
 
 **核心规则:** 避免使用**过度封装**的组件——这类封装即使不使用某个属性也会套用对应 Widget 层级，造成 Widget 树加深、rebuild 代价变高。优先用原生组件 `Image` / `Container` / `Text` 等按需组合。
 
-进项目前先扫一遍项目里的基础 UI 封装，评估是否有同类问题。项目特定的禁用组件清单见各项目的 `.claude/rules/`。
+进项目前先扫一遍项目里的基础 UI 封装，评估是否有同类问题。项目特定的禁用组件清单见各项目的 `AGENTS.md` 及其引用的规则文件。
 
 **优先用 widget 自身的参数，不要额外包一层 widget:**
 
@@ -431,7 +431,7 @@ appBar: AppBar(automaticallyImplyLeading: false, ...)
 appBar: PreferredSize(preferredSize: Size.fromHeight(40), child: Container(...))
 ```
 
-**为什么:** 项目通常会在主题层（`ThemeData.actionIconTheme.backButtonIconBuilder`）全局接管 AppBar 返回图标为自家 SVG，Flutter `AppBar` 的自动 leading 会读取这个 builder，所以**默认就显示自家图标**——业务代码不需要也不应该再介入。重复指定容易跑偏：用错图标、视觉不一致、漏掉个别页面、多出冗余资源。具体 builder 配置 / 图标资源路径见各项目 CLAUDE.md。
+**为什么:** 项目通常会在主题层（`ThemeData.actionIconTheme.backButtonIconBuilder`）全局接管 AppBar 返回图标为自家 SVG，Flutter `AppBar` 的自动 leading 会读取这个 builder，所以**默认就显示自家图标**——业务代码不需要也不应该再介入。重复指定容易跑偏：用错图标、视觉不一致、漏掉个别页面、多出冗余资源。具体 builder 配置 / 图标资源路径见各项目 AGENTS.md。
 
 **特殊场景:**
 - 右侧操作按钮（搜索、更多）→ 用 `AppBar.actions: [...]`，允许（不跟 leading 冲突）
@@ -590,7 +590,7 @@ yes | fvm flutter run
 
 **适用范围:** 所有 fvm 相关的 flutter/dart 命令（pub get、test、build、run、analyze 等）。
 
-**原因:** 鸿蒙 Flutter SDK 每次调用都会弹一次兼容性确认，不提供自动确认参数。非交互环境（如 Claude Code 的 Bash 工具）stdin 被接到 /dev/null，确认提示永远等不到输入，进程就挂起了。
+**原因:** 鸿蒙 Flutter SDK 每次调用都会弹一次兼容性确认，不提供自动确认参数。非交互环境stdin 被接到 /dev/null，确认提示永远等不到输入，进程就挂起了。
 
 ---
 
@@ -609,7 +609,7 @@ yes | fvm flutter run
 
 ## 24. Dart 的纯函数、static 与实例设计
 
-遵循全局 CLAUDE.md「static 与实例设计」。
+遵循全局 AGENTS.md「static 与实例设计」。
 
 - 纯计算、格式化等优先顶层函数或现有工具类的静态方法；无需为了命名空间新建类。
 - 实例方法可承担接口实现、重写、依赖注入或生命周期职责，即使方法体没有显式 `this` 也不强制改 static。
