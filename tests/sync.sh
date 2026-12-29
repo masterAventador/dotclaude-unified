@@ -11,9 +11,9 @@ bash sync.sh
 for file in templates/{flutter,java-backend}.md AGENTS.md rules/*.md docs/{agent-tool-workflows,verification-lessons}.md; do
   cmp "$file" "$CODEX_HOME/$file"
 done
-grep -qx local "$CODEX_HOME"/backups/*/AGENTS.md
+[[ ! -e "$CODEX_HOME/backups" ]]
 grep -qx private "$CODEX_HOME/rules/default.rules"
-echo '通过：安装、备份及保留本机配置'
+echo '通过：以仓库版本覆盖本机规则，不生成备份并保留本机配置'
 output=$(bash sync.sh)
 [[ "$output" == *'更新 0 份'* ]]
 echo '通过：重复同步无变更'
@@ -26,7 +26,7 @@ grep -q 'templates/java-backend.md' "$tmp/error"
 grep -qx untouched "$CODEX_HOME/templates/flutter.md"
 echo '通过：模板为空时中止且不部分更新'
 
-for dir in templates rules docs backups; do
+for dir in templates rules docs; do
   export CODEX_HOME="$tmp/link-$dir"
   outside="$tmp/outside-$dir"
   mkdir "$CODEX_HOME" "$outside"

@@ -8,7 +8,7 @@ files=(rules/{flutter,java-backend}{,-business-layer,-foundation-layer}.md
        docs/{agent-tool-workflows,verification-lessons}.md AGENTS.md)
 
 # 先检查所有来源和目标，最后更新入口文件。
-for dir in "$dest"/{rules,templates,docs,backups}; do
+for dir in "$dest"/{rules,templates,docs}; do
   if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
     echo "请先检查目标目录的链接或文件类型 $dir" >&2
     exit 1
@@ -27,20 +27,10 @@ for file in "${files[@]}"; do
 done
 
 mkdir -p "$dest/rules" "$dest/docs" "$dest/templates"
-backup=''
 changed=0
 for file in "${files[@]}"; do
   target="$dest/$file"
-  if [[ -f "$target" ]]; then
-    if cmp -s "$file" "$target"; then continue; fi
-    if [[ -z "$backup" ]]; then
-      mkdir -p "$dest/backups"
-      backup=$(mktemp -d "$dest/backups/rules.XXXXXXXX")
-      echo "本机旧版备份在 $backup"
-    fi
-    mkdir -p "$backup/$(dirname "$file")"
-    cp "$target" "$backup/$file"
-  fi
+  if [[ -f "$target" ]] && cmp -s "$file" "$target"; then continue; fi
   cp "$file" "$target"
   cmp "$file" "$target"
   changed=$((changed + 1))

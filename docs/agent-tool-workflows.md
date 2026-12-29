@@ -2,7 +2,7 @@
 
 ## 维护全局规则
 
-1. 以 `masterAventador/dotclaude-unified` 的 `main` 为准。核对远端，运行 `git pull --ff-only`，比对仓库与 `CODEX_HOME`（默认 `~/.codex`），保留未同步的本机改动。
+1. 以 `masterAventador/dotclaude-unified` 的 `main` 为准。核对远端，运行 `git pull --ff-only`，运行 `bash sync.sh` 将最新版本同步到 `CODEX_HOME`（默认 `~/.codex`）。直接覆盖清单内的本机改动，不生成备份。
 2. 在仓库修改。新增文件同步检查 `sync.sh` 清单和 Git 白名单。变更安装逻辑时运行 `bash tests/sync.sh`。按仓库 README 执行 `bash sync.sh`，核对生效文件。
 3. 只提交并推送本轮共享改动，确认远端、本地仓库和安装内容一致。不要提交机器配置、凭据、记忆、历史、会话、备份、插件或缓存。
 

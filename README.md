@@ -27,6 +27,6 @@ git clone git@github.com:masterAventador/dotclaude-unified.git "$HOME/codex-rule
 
 - Git 拉取更新仓库副本。同步脚本将 11 份规则与模板安装到 `~/.codex`。设置了 `CODEX_HOME` 时使用该目录。
 - 脚本会显示核对数、更新数和目标目录。重复执行且内容相同时，更新数为 0。可在新开的 Codex 会话中检查规则。
-- 被替换的本地文件会先备份到目标目录下的 `backups/rules.随机后缀/`，保留相对路径。要恢复某一份，将备份文件复制回对应位置。
+- 同步以拉取后的仓库版本为准，直接覆盖清单内有差异的本机文件，不生成备份。
 - 同步只覆盖脚本列出的文件。不会复制凭据、会话、插件、机器配置、`rules/default.rules` 或旧钩子。若检测到文件链接或本地覆盖规则，请留意脚本提示。
 - 修改共享规则按[维护流程](docs/agent-tool-workflows.md)操作。用 `bash tests/sync.sh` 在临时目录验证同步。
