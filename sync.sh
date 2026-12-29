@@ -4,9 +4,16 @@ set -eu
 cd "$(dirname "$0")"
 dest=${CODEX_HOME:-"$HOME/.codex"}
 files=(rules/{flutter,java-backend}{,-business-layer,-foundation-layer}.md
+       templates/{flutter,java-backend}.md
        docs/{agent-tool-workflows,verification-lessons}.md AGENTS.md)
 
 # 先检查所有来源和目标，最后更新入口文件。
+for dir in "$dest"/{rules,templates,docs,backups}; do
+  if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
+    echo "请先检查目标目录的链接或文件类型 $dir" >&2
+    exit 1
+  fi
+done
 for file in "${files[@]}"; do
   if [[ ! -s "$file" || ! -f "$file" ]]; then
     echo "规则缺失或为空，已停止同步 $file" >&2
@@ -19,7 +26,7 @@ for file in "${files[@]}"; do
   fi
 done
 
-mkdir -p "$dest/rules" "$dest/docs"
+mkdir -p "$dest/rules" "$dest/docs" "$dest/templates"
 backup=''
 changed=0
 for file in "${files[@]}"; do

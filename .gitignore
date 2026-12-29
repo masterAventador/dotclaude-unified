@@ -17,3 +17,9 @@
 !hooks/
 !hooks/**
 hooks/__pycache__/
+
+!/templates/
+!/templates/flutter.md
+!/templates/java-backend.md
+!/tests/
+!/tests/sync.sh
