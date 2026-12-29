@@ -2,31 +2,25 @@
 
 仓库根目录的 [AGENTS.md](AGENTS.md) 是全局入口。技术栈原则和分层约定在 `rules/`，建项参考在 `templates/`，按需查阅[维护与审查](docs/agent-tool-workflows.md)和[验证经验](docs/verification-lessons.md)。旧的 `CLAUDE.md` 保持为空。
 
-## 在已有电脑上更新
+## 日常更新
 
-如果仓库仍在 `~/.claude`，在 macOS 终端或 Windows Git Bash 执行以下命令。
-
-```bash
-git -C "$HOME/.claude" pull --ff-only && bash "$HOME/.claude/sync.sh"
-```
-
-如果仓库放在其他位置，进入仓库根目录执行 `git pull --ff-only && bash sync.sh`。
-
-## 在新电脑上安装
-
-先确保 Git 能通过 SSH 访问这个私有仓库。将仓库克隆到独立目录，保留已有的 Codex 配置。
+安装过链接的电脑只需在规则仓库执行以下命令。
 
 ```bash
-git clone git@github.com:masterAventador/dotclaude-unified.git "$HOME/codex-rules" &&
-  bash "$HOME/codex-rules/sync.sh"
+git pull --ff-only
 ```
 
-之后用 `git -C "$HOME/codex-rules" pull --ff-only && bash "$HOME/codex-rules/sync.sh"` 更新。
+Codex 的 `AGENTS.md`、技术栈规则、模板和维护文档直接指向本机仓库。已有文件拉取后即可读取新内容，不比较内容，不生成备份。新开 Codex 会话可加载最新规则。通过链接编辑文件也会直接修改仓库。
 
-## 检查同步结果
+## 每台电脑首次安装或从旧的复制方式迁移
 
-- Git 拉取更新仓库副本。同步脚本将 11 份规则与模板安装到 `~/.codex`。设置了 `CODEX_HOME` 时使用该目录。
-- 脚本会显示核对数、更新数和目标目录。重复执行且内容相同时，更新数为 0。可在新开的 Codex 会话中检查规则。
-- 同步以拉取后的仓库版本为准，直接覆盖清单内有差异的本机文件，不生成备份。
-- 同步只覆盖脚本列出的文件。不会复制凭据、会话、插件、机器配置、`rules/default.rules` 或旧钩子。若检测到文件链接或本地覆盖规则，请留意脚本提示。
-- 修改共享规则按[维护流程](docs/agent-tool-workflows.md)操作。用 `bash tests/sync.sh` 在临时目录验证同步。
+在 macOS 终端或 Windows Git Bash 中进入本机规则仓库。如果没有仓库，先执行 `git clone git@github.com:masterAventador/dotclaude-unified.git` 并进入克隆的目录。
+
+```bash
+git pull --ff-only && bash sync.sh
+```
+
+- 脚本在 `CODEX_HOME`（默认 `~/.codex`）为清单中的 11 份文件建立符号链接。链接使用本机仓库的实际路径，各台电脑可以放在不同目录。
+- 首次安装直接替换清单内的旧副本，保留 `rules/default.rules`、配置、凭据等其他文件。Windows 需要有创建原生符号链接的权限。
+- 重复安装会跳过已正确链接的文件。新增清单项后再运行一次 `bash sync.sh`。若迁移仓库，先核对指向旧位置的链接，仅移除旧链接，再从新位置安装。
+- 修改规则按[维护流程](docs/agent-tool-workflows.md)操作。执行 `bash tests/sync.sh` 可在临时仓库验证安装和拉取。
